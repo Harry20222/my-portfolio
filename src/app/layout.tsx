@@ -1,41 +1,28 @@
 import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/next';
+import MotionProvider from '@/components/MotionProvider';
+import { siteConfig } from '@/config/site';
 import './globals.css';
 
-const siteUrl = 'https://harryboscodenis.com';
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: 'Harry Bosco Denis | Software Developer & CS Student',
-  description:
-    'Harry Bosco Denis is a Computer Science student at the University of Cincinnati building AI, backend, and full-stack products for real-world impact.',
-  keywords: [
-    'Harry Bosco Denis',
-    'Computer Science',
-    'University of Cincinnati',
-    'Software Engineer',
-    'Python',
-    'TensorFlow',
-    'React',
-    'Next.js',
-    'AI',
-  ],
+  metadataBase: new URL(siteConfig.siteUrl),
+  title: siteConfig.title,
+  description: siteConfig.description,
+  keywords: [...siteConfig.keywords],
   openGraph: {
-    title: 'Harry Bosco Denis | Software Developer & CS Student',
-    description:
-      'Computer Science student at the University of Cincinnati building AI, backend, and full-stack products with a strong co-op focus.',
-    url: siteUrl,
-    siteName: 'Harry Bosco Denis',
+    title: siteConfig.title,
+    description: siteConfig.socialDescription,
+    url: '/',
+    siteName: siteConfig.siteName,
     type: 'website',
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Harry Bosco Denis | Software Developer & CS Student',
-    description:
-      'Computer Science student at the University of Cincinnati building AI, backend, and full-stack products with a strong co-op focus.',
+    card: 'summary',
+    title: siteConfig.title,
+    description: siteConfig.socialDescription,
   },
   alternates: {
-    canonical: siteUrl,
+    canonical: '/',
   },
 };
 
@@ -45,9 +32,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
       <body className="bg-white text-[#2f2f2f] antialiased">
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <Analytics />
       </body>
     </html>

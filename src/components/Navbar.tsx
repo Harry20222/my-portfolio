@@ -4,16 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { personalBio } from '@/data/portfolioData';
-
-const navLinks = [
-  { name: 'Home', href: '#hero' },
-  { name: 'About', href: '#about' },
-  { name: 'Education', href: '#education' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Extracurriculars', href: '#extracurriculars' },
-  { name: 'Contact', href: '#contact' },
-];
+import { siteConfig } from '@/config/site';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -23,7 +14,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -44,7 +35,7 @@ export default function Navbar() {
         </a>
 
         <nav className="hidden md:flex items-center gap-6">
-          {navLinks.map((link) => (
+          {siteConfig.navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
@@ -64,9 +55,12 @@ export default function Navbar() {
         </nav>
 
         <button
+          type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-neutral-700 hover:text-neutral-900 focus:outline-none"
+          className="md:hidden p-2 text-neutral-700 hover:text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-800 focus-visible:ring-offset-2 rounded-sm"
           aria-label="Toggle Navigation Menu"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-nav"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -75,13 +69,14 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
+            id="mobile-nav"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden bg-white border-b border-neutral-200 px-4 py-4 shadow-lg"
           >
             <div className="flex flex-col gap-3">
-              {navLinks.map((link) => (
+              {siteConfig.navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}

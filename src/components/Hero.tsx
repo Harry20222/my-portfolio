@@ -1,14 +1,12 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { ArrowDown, FileText, FolderGit2, Link2, Mail } from 'lucide-react';
 import { personalBio, contactInfo } from '@/data/portfolioData';
+import Reveal from './Reveal';
 
 export default function Hero() {
   return (
     <section id="hero" className="pt-28 pb-20 bg-transparent">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center py-16">
-        <motion.div
+        <Reveal
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
@@ -17,27 +15,29 @@ export default function Hero() {
           <span className="inline-flex items-center gap-2 font-mono text-[12px] sm:text-[13px] uppercase tracking-[0.24em] text-blue-700 bg-blue-50 border border-blue-100 px-3.5 py-1.75 rounded-full">
             Open to co-op {personalBio.coopAvailability}
           </span>
-        </motion.div>
+        </Reveal>
 
-        <motion.h1
+        <Reveal
+          as="h1"
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.05 }}
           className="font-mono text-4xl sm:text-6xl font-bold text-neutral-900 tracking-tight mb-3"
         >
           Hello, I am {personalBio.name.split(' ')[0]}!
-        </motion.h1>
+        </Reveal>
 
-        <motion.p
+        <Reveal
+          as="p"
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
           className="font-sans text-lg sm:text-2xl text-slate-600 mb-3 max-w-3xl mx-auto"
         >
           {personalBio.title}
-        </motion.p>
+        </Reveal>
 
-        <motion.div
+        <Reveal
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.15 }}
@@ -49,14 +49,14 @@ export default function Hero() {
             <span>Discover more</span>
             <ArrowDown className="w-3.5 h-3.5" />
           </a>
-        </motion.div>
+        </Reveal>
       </div>
       <br />
       {/* Main Bio & Quick Info Card Section */}
       <div id="about" className="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
           {/* Quick Info Box (Left Column) */}
-          <motion.div
+          <Reveal
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -88,11 +88,10 @@ export default function Hero() {
                 <dd className="text-neutral-800 font-mono text-xs font-bold">{personalBio.gpa.toFixed(2)} / 4.00</dd>
               </div>
             </dl>
-          </motion.div>
+          </Reveal>
 
           {/* Main Intro Paragraphs & Resume Button (Right Column) */}
-
-          <motion.div
+          <Reveal
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -145,13 +144,11 @@ export default function Hero() {
                   className="p-2.5 border border-neutral-300 text-neutral-700 hover:text-neutral-900 hover:border-neutral-800 transition-colors rounded-sm"
                 >
                   <Mail className="w-4 h-4" />
-                
                 </a>
-
               </div>
             </div>
             <br />
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>

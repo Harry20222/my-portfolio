@@ -1,8 +1,6 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import { Project } from '@/data/portfolioData';
+import Reveal from './Reveal';
 
 export default function ProjectCard({
   project,
@@ -12,7 +10,8 @@ export default function ProjectCard({
   index: number;
 }) {
   return (
-    <motion.article
+    <Reveal
+      as="article"
       initial={{ opacity: 0, x: -20 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
@@ -103,6 +102,6 @@ export default function ProjectCard({
           )}
         </div>
       </div>
-    </motion.article>
+    </Reveal>
   );
 }

@@ -1,8 +1,6 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { GraduationCap, Users, Code, Compass, ExternalLink } from 'lucide-react';
 import { educationList, extracurricularsList } from '@/data/portfolioData';
+import Reveal from './Reveal';
 
 export default function Activities({ children }: { children: React.ReactNode }) {
   return (
@@ -19,7 +17,7 @@ export default function Activities({ children }: { children: React.ReactNode }) 
 
           <div className="relative border-l-2 border-neutral-300 ml-3 sm:ml-6 pl-6 sm:pl-10 space-y-8">
             {educationList.map((edu, idx) => (
-              <motion.div
+              <Reveal
                 key={idx}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -82,7 +80,7 @@ export default function Activities({ children }: { children: React.ReactNode }) 
                     </div>
                   )}
                 </div>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -106,7 +104,7 @@ export default function Activities({ children }: { children: React.ReactNode }) 
               const isEven = idx % 2 === 0;
 
               return (
-                <motion.div
+                <Reveal
                   key={idx}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -171,7 +169,7 @@ export default function Activities({ children }: { children: React.ReactNode }) 
                       </a>
                     )}
                   </div>
-                </motion.div>
+                </Reveal>
               );
             })}
           </div>

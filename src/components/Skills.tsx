@@ -1,7 +1,5 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { skillCategories } from '@/data/portfolioData';
+import Reveal from './Reveal';
 
 export default function Skills() {
   return (
@@ -16,7 +14,7 @@ export default function Skills() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {skillCategories.map((cat, idx) => (
-            <motion.div
+            <Reveal
               key={idx}
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -37,7 +35,7 @@ export default function Skills() {
                   </span>
                 ))}
               </div>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>

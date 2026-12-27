@@ -1,14 +1,13 @@
-'use client';
-
 import { FolderGit2, Link2, Mail, Sparkles } from 'lucide-react';
 import { personalBio, contactInfo } from '@/data/portfolioData';
+import { siteConfig } from '@/config/site';
 
 export default function Footer() {
   return (
     <footer className="py-12 bg-[#2f2f2f] text-white border-t border-neutral-700">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col items-center justify-center text-center space-y-6">
         <p className="font-serif text-sm text-neutral-300">
-          Copyright © {new Date().getFullYear()} {personalBio.name} | Design Inspired by Maya Nigrin (Tooplate)
+          Copyright © {new Date().getFullYear()} {personalBio.name} | {siteConfig.designCredit}
         </p>
 
         {/* Circular White Social Buttons */}

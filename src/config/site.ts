@@ -31,7 +31,7 @@ export const siteConfig = {
     { name: 'Education', href: '#education' },
     { name: 'Projects', href: '#projects' },
     { name: 'Skills', href: '#skills' },
-    { name: 'Extracurriculars', href: '#extracurriculars' },
+    { name: 'Experience', href: '#extracurriculars' },
     { name: 'Contact', href: '#contact' },
   ] satisfies NavLink[],
 } as const;

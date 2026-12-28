@@ -1,6 +1,5 @@
 /**
- * Centralized Portfolio Data Store for Harry Bosco Denis
- * Styled to match the Maya Nigrin portfolio design.
+ * Centralized portfolio data for Harry Bosco Denis.
  */
 
 export interface PersonalBio {
@@ -82,10 +81,10 @@ export const personalBio: PersonalBio = {
   coopAvailability: "Spring 2027",
   gpa: 3.93,
   bioParagraph1:
-    "I am a Computer Science student at the University of Cincinnati pursuing a Bachelor of Science degree with a 3.93 GPA. Through my projects and coursework, I have gained experience coding in Python, Java, C++, HTML, CSS, JavaScript, React, Next.js, FastAPI, and TensorFlow.",
+    "I am a Computer Science student at the University of Cincinnati pursuing a B.S. degree with a 3.93 GPA. Through coursework and projects, I build software with Python, Java, C++, JavaScript, TypeScript, React, Next.js, FastAPI, and TensorFlow.",
   bioParagraph2:
-    "I have worked on a variety of software engineering projects including AI medical bill negotiation tools, native Android heart arrhythmia classification apps, and scalable web backend pipelines. I have also been working as a Desk Assistant for University of Cincinnati Housing, serving as Secretary for the AAEIO student organization, and collaborated on ML programs with Microsoft & NUS.",
-  resumeUrl: "https://drive.google.com/open?id=1yCHs_BdM7G5E-bM6fg5TT90wzfrPN569"
+    "My projects include an AI medical bill translation tool, a native Android heart arrhythmia classifier, and a FastAPI data pipeline for educational CS videos. I also work as a Desk Assistant for UC Housing, serve as Secretary for AAEIO-UC, and completed an ML program with Microsoft and NUS.",
+  resumeUrl: "/resume.pdf"
 };
 
 export const contactInfo: ContactInfo = {
@@ -93,7 +92,7 @@ export const contactInfo: ContactInfo = {
   phone: "513-212-4950",
   linkedin: "https://linkedin.com/in/harry-bosco-denis",
   github: "https://github.com/Harry20222",
-  devpost: "https://devpost.com/Harry20222?ref_content=user-portfolio&ref_feature=portfolio&ref_medium=global-nav",
+  devpost: "https://devpost.com/Harry20222",
   location: "University of Cincinnati, Cincinnati, OH"
 };
 
@@ -101,7 +100,7 @@ export const educationList: Education[] = [
   {
     institution: "University of Cincinnati",
     degree: "Bachelor of Science in Computer Science",
-    period: "2025 - Present (Expected May 2029)",
+    period: "2025 – Present (Expected May 2029)",
     major: "Computer Science",
     minorOrSpecialization: "Artificial Intelligence & Software Systems",
     gpa: 3.93,
@@ -126,15 +125,15 @@ export const projectsData: Project[] = [
   {
     title: "PATH",
     subtitle: "Planetary Analog Terrain & Hub",
-    timeframe: "November 2026",
+    timeframe: "Nov 2026",
     tags: ["Full-stack", "Deployment", "NASA Space Apps"],
     techStack: ["Python", "JavaScript", "HTML", "CSS", "Vercel"],
     description:
-      "I developed a website which gives you a 2D map of the Moon and Mars with potential future base sites marked. Once a site is selected you will get all the technical information about the site along with several Earth Analogs for different testing purposes",
+      "Interactive 2D map of the Moon and Mars marking candidate future base sites. Selecting a site displays technical site data alongside Earth analogs for field testing.",
     bullets: [
-      "Built a reproducible data pipeline using NASA, USGS, and Mars Climate Database sources sources to process terrain, water-ice, temperature, and solar-exposure evidence for Moon and Mars base site",
-      "Curated a catalog of 188 Earth sites to act as Analogs for Moon and Mars base testing",
-      "Implemented an 'Ask and Agent' feature which generates mission-specific AI prompts and downloadable evidence packages containing site data"
+      "Built a reproducible data pipeline using NASA, USGS, and Mars Climate Database sources to process terrain, water-ice, temperature, and solar-exposure data for Moon and Mars base sites.",
+      "Curated a catalog of 188 Earth analog sites for Moon and Mars mission testing.",
+      "Implemented an 'Ask an Agent' feature that generates mission-specific AI prompts and downloadable site evidence packages."
     ],
     githubUrl: "https://github.com/Harry20222/PATH-PlanetaryAnalogTerrainHub",
     websiteUrl: "https://path-beige.vercel.app/",
@@ -142,12 +141,12 @@ export const projectsData: Project[] = [
   },
   {
     title: "StarMap",
-    subtitle: "Interactive, accurate, and 'stellar' way to visualize the sky",
-    timeframe: "October 2026 - November 2026",
+    subtitle: "Interactive sky distance visualizer using JWST data",
+    timeframe: "Oct 2026 – Nov 2026",
     tags: ["Full-stack", "Deployment"],
     techStack: ["Python", "Astropy", "Next.js", "TypeScript", "React", "Vercel"],
     description:
-      "A Full-stack project built with Python, Astropy, React, and Typescript. This website shows a starmap captured by JWST, which you can interact with to visualize the astronomic distances between galaxies",
+      "Full-stack web app built with Python, Astropy, React, and TypeScript that renders a JWST starmap and lets visitors measure astronomical distances between galaxies.",
     bullets: [
       "Used high-confidence spectroscopic redshifts to estimate distances for 43 galaxies and precomputed all 903 pair comparisons in Python.",
       "Built Inspect and Compare modes with mouse, touch, and keyboard controls, plus explanations of astronomy terms directly on the map."
@@ -158,16 +157,16 @@ export const projectsData: Project[] = [
   },
   {
     title: "My-Portfolio",
-    subtitle: "A very 'personal' website",
-    timeframe: "August 2026 - October 2026",
+    subtitle: "Personal developer portfolio",
+    timeframe: "Aug 2026 – Oct 2026",
     tags: ["Front-end", "Deployment"],
-    techStack: ["Next.js", "TypeScript", "React", "Vercel"],
+    techStack: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Vercel"],
     description:
-      "A personal portfolio website built with Next.js, TypeScript, Tailwind CSS, and Framer Motion. This project showcases my background, projects, skills, extracurricular involvement, and contact information in a polished, responsive single-page experience.",
+      "Single-page portfolio built with Next.js 16, TypeScript, Tailwind CSS v4, and Framer Motion to present my education, projects, skills, and experience.",
     bullets: [
-      "Built a portfolio website with Next.js, and TypeScript, to showcase projects, skills, and experience",
-      "Developed a React-based frontend with modular components and centralized content data to streamline updates",
-      "Deployed a production-ready web app on Vercel, with a clean contact me section using formspree"
+      "Built with Next.js 16 App Router Server Components, isolating interactivity to thin client islands for motion, navigation, and the contact form.",
+      "Centralized content in src/data/portfolioData.ts and site configuration in src/config/site.ts so updates stay in one place.",
+      "Deployed on Vercel with Vercel Analytics and a Formspree contact form that preserves typed input on submission errors."
     ],
     githubUrl: "https://github.com/Harry20222/my-portfolio",
     iconName: "FileText"
@@ -175,16 +174,16 @@ export const projectsData: Project[] = [
   {
     title: "Billify",
     subtitle: "AI Medical Bill Translator & Negotiation Assistant",
-    timeframe: "March 2026",
+    timeframe: "Mar 2026",
     tags: ["Generative AI", "Medical Tech", "Privacy Engine"],
-    techStack: ["Python", "Gemini AI", "React", "OCR"],
+    techStack: ["Python", "Gemini API", "React", "OCR"],
     description:
-      "This program lets users upload or input medical bills, using Google Gemini AI to translate complex billing codes into plain language and generate negotiation scripts.",
+      "Uploads or accepts medical bills and uses the Google Gemini API to translate billing codes into plain language and draft negotiation scripts.",
     bullets: [
-      "Integrated Google Gemini API to translate complex, redacted medical bills into user-friendly summaries.",
-      "Engineered prompt sequences to detect billing malpractices and auto-generate actionable negotiation scripts.",
-      "Processed scrubbed OCR text through LLM pipeline to maintain strict patient data privacy.",
-      "Contributed to React frontend logic to streamline data flow across the multimodal system."
+      "Integrated the Google Gemini API to translate redacted medical bills into plain-language summaries.",
+      "Wrote prompt sequences to flag potential billing errors and generate negotiation scripts.",
+      "Passed scrubbed OCR text through the LLM pipeline to protect patient data.",
+      "Built React frontend logic for uploading bills and displaying structured results."
     ],
     devpostUrl: "https://devpost.com/software/bills-simplified",
     githubUrl: "https://github.com/kingsiddhu/Billify",
@@ -193,14 +192,14 @@ export const projectsData: Project[] = [
   {
     title: "Byte2Beat",
     subtitle: "Native Android Heart Arrhythmia Detector",
-    timeframe: "Jan. 2026 – Feb. 2026",
+    timeframe: "Jan 2026 – Feb 2026",
     tags: ["Mobile App", "Machine Learning", "Healthcare"],
     techStack: ["Python", "TensorFlow", "Android Studio", "Java"],
     description:
-      "A native Android mobile application utilizing Convolutional Neural Networks (CNNs) to classify heart arrhythmias from benchmark ECG data.",
+      "Native Android app using Convolutional Neural Networks (CNNs) to classify heart arrhythmias from benchmark ECG data.",
     bullets: [
       "Developed a native Android application to detect cardiac arrhythmias with 99% accuracy on benchmark ECG data.",
-      "Trained CNN model using MIT-BIH Arrhythmia Database for verified wave classification.",
+      "Trained a CNN model on the MIT-BIH Arrhythmia Database for wave classification.",
       "Simulated live ECG data streaming for mobile demonstration without external hardware dependencies.",
       "Authored a technical report documenting problem framing, model architecture, and evaluation benchmarks."
     ],
@@ -210,16 +209,16 @@ export const projectsData: Project[] = [
   {
     title: "Educational Shorts Platform",
     subtitle: "MAKE UC Hackathon Backend & Data Pipeline",
-    timeframe: "Nov. 2025",
+    timeframe: "Nov 2025",
     tags: ["Backend Systems", "Data Scraper"],
-    techStack: ["Python", "FastAPI", "Gemini AI", "YouTube Data API"],
+    techStack: ["Python", "FastAPI", "Gemini API", "YouTube Data API"],
     description:
       "Backend architecture and automated data scraper built for MAKE UC Hackathon that curated 1,800+ educational CS shorts.",
     bullets: [
-      "Architected backend for a video platform at MAKE UC Hackathon delivering short-form educational CS content.",
-      "Engineered data pipeline using YouTube Data API to scrape 19,000+ videos from tech educational channels.",
-      "Utilized Gemini API to filter videos into a curated dataset of 1,800+ educational shorts.",
-      "Led a 4-person engineering team for UI creation and platform deployment."
+      "Architected the backend for a video platform at MAKE UC Hackathon delivering short-form educational CS content.",
+      "Engineered a data pipeline using the YouTube Data API to scrape 19,000+ videos from educational tech channels.",
+      "Used the Gemini API to filter videos into a curated dataset of 1,800+ educational shorts.",
+      "Led a 4-person team for UI creation and platform deployment."
     ],
     devpostUrl: "https://devpost.com/software/hass-doom-scrolling-with-a-purpose",
     githubUrl: "https://github.com/ssaxena2007/HASS",
@@ -228,15 +227,15 @@ export const projectsData: Project[] = [
   {
     title: "ParkPulse",
     subtitle: "Desktop Parking Management System",
-    timeframe: "Nov. 2024 – Feb. 2025",
+    timeframe: "Nov 2024 – Feb 2025",
     tags: ["Desktop App", "Database Systems"],
     techStack: ["Python", "MySQL", "Tkinter"],
     description:
-      "A desktop application handling real-time vehicle entry/exit logs, parking fee calculations, and automated record purging.",
+      "Desktop application handling vehicle entry and exit logs, parking fee calculations, and automated record purging.",
     bullets: [
-      "Processed vehicle entry/exit details, dynamically calculated parking rates, and maintained persistent database records.",
-      "Implemented features for users to extend sessions and automated background purging of expired entities.",
-      "Designed an administrative control panel in Tkinter GUI for monitoring live occupancy and database logs."
+      "Processed vehicle entry and exit details, calculated parking rates dynamically, and stored persistent database records.",
+      "Added session extension support and automated background purging of expired records.",
+      "Built an administrative control panel in Tkinter for monitoring live occupancy and database logs."
     ],
     githubUrl: "https://github.com/Harry20222/Parking-System-UI",
     iconName: "Database"
@@ -244,17 +243,16 @@ export const projectsData: Project[] = [
 ];
 
 export const extracurricularsList: ExtracurricularItem[] = [
-    {
-    title: "Part-time",
+  {
+    title: "Desk Assistant",
     organization: "UC Housing",
-    role: "Desk Assistant",
+    role: "Part-time",
     period: "May 2026 – Present",
-    description:
-      "",
+    description: "",
     bullets: [
-      "Served as the primary point of contact for residents, visitors, staff, and guests approaching the service desk",
-      "Logged and distributed incoming packages and mail items using central housing database management tools",
-      "Managed administrative operations, scheduling equipment checkouts, and submitting maintenance work orders"
+      "Served as the primary point of contact for residents, visitors, staff, and guests approaching the service desk.",
+      "Logged and distributed incoming packages and mail items using central housing database tools.",
+      "Managed administrative operations, equipment checkouts, and maintenance work orders."
     ],
     iconName: "Users"
   },
@@ -263,12 +261,11 @@ export const extracurricularsList: ExtracurricularItem[] = [
     organization: "AAEIO-UC",
     role: "Secretary & Executive Board Member",
     period: "May 2026 – Present",
-    description:
-      "",
+    description: "",
     bullets: [
-      "Directed outreach for the club, focusing on recruiting upcoming freshmen",
-      "Documented Executive Board meetings and managed a digital repository for organizational records",
-      "Coordinated logistics and event planning for Fall semester General Body Meetings"
+      "Directed outreach for the club, focusing on recruiting incoming freshmen.",
+      "Documented Executive Board meetings and managed a digital repository for organizational records.",
+      "Coordinated logistics and event planning for Fall semester General Body Meetings."
     ],
     iconName: "Users"
   },
@@ -277,9 +274,8 @@ export const extracurricularsList: ExtracurricularItem[] = [
     organization: "Hughes STEM High School",
     role: "Volunteer Teaching Assistant & Mentor",
     location: "Cincinnati, OH",
-    period: "Sept. 2025 – Nov. 2025",
-    description:
-      "",
+    period: "Sep 2025 – Nov 2025",
+    description: "",
     bullets: [
       "Mentored students individually to bridge knowledge gaps and align them with course material.",
       "Assisted the primary instructor with grading assignments, tracking student progress, and technical labs.",
@@ -292,7 +288,7 @@ export const extracurricularsList: ExtracurricularItem[] = [
     organization: "Baker College",
     role: "Volunteer Developer & Instructor",
     location: "Remote / On-site",
-    period: "July 2024 – Aug. 2024",
+    period: "Jul 2024 – Aug 2024",
     bullets: [
       "Instructed introductory computer science students in Python programming, debugging, and software engineering principles.",
       "Guided students through interactive coding exercises, data structure logic, and algorithmic problem-solving."
@@ -307,7 +303,7 @@ export const extracurricularsList: ExtracurricularItem[] = [
     period: "2024",
     bullets: [
       "Participated in a technical machine learning program with Microsoft and National University of Singapore (NUS).",
-      "Trained and benchmarked ML classification models on complex dataset metrics."
+      "Trained and benchmarked classification models for MBTI personality prediction."
     ],
     iconName: "Code",
     projectUrl: "https://github.com/Harry20222/MBTI-Personality-Prediction",
@@ -317,12 +313,12 @@ export const extracurricularsList: ExtracurricularItem[] = [
 
 export const skillCategories: SkillCategory[] = [
   {
-    category: "Languages",
+    category: "Languages & Databases",
     skills: [
-      { name: "Python"},
-      { name: "Java"},
+      { name: "Python" },
+      { name: "Java" },
       { name: "C++" },
-      { name: "SQL / MySQL"},
+      { name: "SQL / MySQL" },
       { name: "MongoDB" },
       { name: "JavaScript" },
       { name: "HTML & CSS" },
@@ -332,8 +328,8 @@ export const skillCategories: SkillCategory[] = [
   {
     category: "AI & Machine Learning",
     skills: [
-      { name: "TensorFlow"},
-      { name: "Gemini API"},
+      { name: "TensorFlow" },
+      { name: "Gemini API" },
       { name: "CNNs & ECG Classification" },
       { name: "Data Pipeline Engineering" }
     ]
@@ -341,9 +337,9 @@ export const skillCategories: SkillCategory[] = [
   {
     category: "Frameworks & Libraries",
     skills: [
-      { name: "FastAPI"},
-      { name: "React"},
-      { name: "Next.js"},
+      { name: "FastAPI" },
+      { name: "React" },
+      { name: "Next.js" },
       { name: "Tkinter" },
       { name: "Tailwind CSS" },
       { name: "REST APIs" }
@@ -352,8 +348,8 @@ export const skillCategories: SkillCategory[] = [
   {
     category: "Developer Tools",
     skills: [
-      { name: "Git & GitHub"},
-      { name: "Android Studio"},
+      { name: "Git & GitHub" },
+      { name: "Android Studio" },
       { name: "VS Code" },
       { name: "Oracle VirtualBox" }
     ]

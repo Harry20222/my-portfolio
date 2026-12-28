@@ -96,12 +96,12 @@ export default function Activities({ children }: { children: React.ReactNode }) 
       {/* SECTION 2: PROJECTS */}
       {children}
 
-      {/* SECTION 3: MY EXTRACURRICULARS */}
+      {/* SECTION 3: EXPERIENCE & LEADERSHIP */}
       <section id="extracurriculars" className="py-20 scroll-mt-20 border-b border-[var(--border-subtle)]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="mb-12">
             <h2 className="font-mono text-3xl sm:text-4xl font-bold text-[var(--text)] tracking-tight mb-3">
-              My Extracurriculars
+              Experience &amp; Leadership
             </h2>
             <div className="w-16 h-0.5 bg-[var(--accent)]" />
           </div>

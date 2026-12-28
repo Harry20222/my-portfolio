@@ -12,7 +12,7 @@ export default function Contact() {
             Get in touch
           </h2>
           <p className="font-sans text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-2xl">
-            If you want to contact me, fill out the following form and I will do my best to get back to you as soon as I can!
+            Send a message with the form below and I will get back to you soon.
           </p>
           <div className="w-16 h-0.5 bg-[var(--accent)] mt-3 mx-auto sm:mx-0" />
         </div>

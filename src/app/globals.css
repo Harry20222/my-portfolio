@@ -1,46 +1,108 @@
 @import 'tailwindcss';
-@config "../../tailwind.config.js";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
 
 :root {
-  --background: #f8fbff;
-  --panel: rgba(255, 255, 255, 0.88);
-  --panel-strong: #ffffff;
-  --text: #18212f;
-  --muted: #526071;
-  --accent: #1d4ed8;
-  --accent-soft: #e9f0ff;
+  --bg: #0d1117;
+  --bg-elevated: #090c10;
+  --surface: #161b22;
+  --surface-hover: #1c222b;
+  --border: #30363d;
+  --border-hover: #444d56;
+  --border-subtle: #21262d;
+  --text: #f0f6fc;
+  --text-body: #c9d1d9;
+  --text-muted: #8b949e;
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-soft: rgba(6, 78, 59, 0.55);
+  --accent-border: rgba(52, 211, 153, 0.3);
+  --on-accent: #042f2e;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  color: var(--text);
-  background:
-    radial-gradient(circle at top left, rgba(29, 78, 216, 0.08), transparent 24%),
-    linear-gradient(180deg, #f8fbff 0%, #fdfefe 100%);
-  font-family: 'Inter', 'Segoe UI', sans-serif;
+  color: var(--text-body);
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(240, 246, 252, 0.065) 1px, transparent 1px);
+  background-size: 24px 24px;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
   background-color: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
-@layer base {
-  h1,
-  h2,
-  h3,
-  h4,
-  .font-mono {
-    font-family: 'JetBrains Mono', 'SFMono-Regular', monospace;
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes statusPing {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  75%, 100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: cursorBlink 0.9s steps(1) infinite;
+}
+
+.status-ping {
+  position: relative;
+}
+
+.status-ping::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  animation: statusPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+.skill-chip {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1.16, 0.36, 1),
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.skill-chip:hover {
+  transform: translate3d(0, -2px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-blink,
+  .status-ping::after {
+    animation: none;
   }
 
-  p,
-  li,
-  .font-serif {
-    font-family: 'Inter', 'Segoe UI', sans-serif;
+  .status-ping::after {
+    display: none;
+  }
+
+  .skill-chip:hover {
+    transform: none;
   }
 }

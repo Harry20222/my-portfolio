@@ -1,88 +1,93 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { GraduationCap, Users, Code, Compass, ExternalLink } from 'lucide-react';
 import { educationList, extracurricularsList } from '@/data/portfolioData';
+import { MOTION_SPRING, MOTION_VIEWPORT } from '@/config/motion';
+import Reveal from './Reveal';
 
 export default function Activities({ children }: { children: React.ReactNode }) {
   return (
     <div>
       {/* SECTION 1: MY EDUCATION */}
-      <section id="education" className="py-20 bg-[#f0f6ff] border-b border-neutral-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      <section id="education" className="py-20 scroll-mt-20 border-b border-[var(--border-subtle)]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="mb-12">
-            <h2 className="font-mono text-3xl sm:text-4xl font-bold text-neutral-900 tracking-tight mb-2">
+            <h2 className="font-mono text-3xl sm:text-4xl font-bold text-[var(--text)] tracking-tight mb-3">
               My Education
             </h2>
-            <div className="w-16 h-0.5 bg-neutral-800" />
+            <div className="w-16 h-0.5 bg-[var(--accent)]" />
           </div>
 
-          <div className="relative border-l-2 border-neutral-300 ml-3 sm:ml-6 pl-6 sm:pl-10 space-y-8">
+          <div className="relative border-l-2 border-[var(--border)] ml-3 sm:ml-4 pl-6 sm:pl-10 space-y-8">
             {educationList.map((edu, idx) => (
-              <motion.div
+              <Reveal
                 key={idx}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
+                initial={{ opacity: 0, y: 16, scale: 0.985 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={MOTION_VIEWPORT}
+                transition={{ ...MOTION_SPRING, delay: idx * 0.08 }}
                 className="relative"
               >
-                {/* Timeline node circle */}
-                <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-neutral-800 border-2 border-white shadow-sm" />
+                <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-[var(--accent)] border-2 border-[var(--bg)] shadow-sm" />
 
-                <div className="bg-white border border-neutral-200 rounded-lg p-6 sm:p-8 shadow-sm">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                    <h3 className="font-mono text-xl font-bold text-neutral-900">
+                <div className="bg-[var(--surface)] border border-[var(--border)] rounded-lg p-6 sm:p-8">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                    <h3 className="font-mono text-xl font-bold text-[var(--text)]">
                       {edu.institution}
                     </h3>
-                    <span className="font-mono text-xs text-neutral-500 uppercase tracking-wider">
+                    <span className="font-mono text-xs text-[var(--text-muted)] uppercase tracking-wider">
                       {edu.period}
                     </span>
                   </div>
 
-                  <p className="font-serif text-sm font-bold text-neutral-800 mb-2">
+                  <p className="font-sans text-sm font-semibold text-[var(--accent)] mb-4">
                     {edu.degree}
                   </p>
 
-                  <div className="font-serif text-sm text-neutral-700 space-y-2 mb-4">
-                    <p><span className="font-mono text-xs uppercase text-neutral-500 font-semibold">Major:</span> {edu.major}</p>
+                  <div className="font-sans text-sm text-[var(--text-body)] space-y-1.5 mb-4">
+                    <p><span className="font-mono text-[11px] uppercase text-[var(--text-muted)] font-semibold">Major:</span> {edu.major}</p>
                     {edu.minorOrSpecialization && (
-                      <p><span className="font-mono text-xs uppercase text-neutral-500 font-semibold">Specialization:</span> {edu.minorOrSpecialization}</p>
+                      <p><span className="font-mono text-[11px] uppercase text-[var(--text-muted)] font-semibold">Specialization:</span> {edu.minorOrSpecialization}</p>
                     )}
                     {edu.gpa && (
-                      <p><span className="font-mono text-xs uppercase text-neutral-500 font-semibold">GPA:</span> <span className="font-mono font-bold text-neutral-900">{edu.gpa.toFixed(2)} / 4.00</span></p>
+                      <p><span className="font-mono text-[11px] uppercase text-[var(--text-muted)] font-semibold">GPA:</span> <span className="font-mono font-bold text-[var(--text)]">{edu.gpa.toFixed(2)} / 4.00</span></p>
                     )}
                   </div>
 
                   {edu.description && (
-                    <p className="font-serif text-sm text-neutral-600 leading-relaxed mb-4">
+                    <p className="font-sans text-sm text-[var(--text-muted)] leading-relaxed mb-5">
                       {edu.description}
                     </p>
                   )}
 
                   {edu.coursework.length > 0 && (
                     <div className="mb-4">
-                      <p className="font-mono text-xs uppercase text-neutral-500 font-bold mb-1">
-                        Relevant Coursework:
+                      <p className="font-mono text-[11px] uppercase text-[var(--text-muted)] font-bold mb-2">
+                        Relevant Coursework
                       </p>
-                      <p className="font-serif text-sm text-neutral-700 leading-relaxed">
-                        {edu.coursework.join(', ')}
-                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {edu.coursework.map((course) => (
+                          <span
+                            key={course}
+                            className="skill-chip font-mono text-xs px-2.5 py-1 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text-body)] hover:border-[var(--accent-border)] hover:text-[var(--accent-hover)]"
+                          >
+                            {course}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   )}
 
                   {edu.awardsAndScholarships.length > 0 && (
                     <div>
-                      <p className="font-mono text-xs uppercase text-neutral-500 font-bold mb-1">
-                        Honors & Awards:
+                      <p className="font-mono text-[11px] uppercase text-[var(--text-muted)] font-bold mb-2">
+                        Honors & Awards
                       </p>
-                      <p className="font-serif text-sm text-neutral-700">
+                      <p className="font-sans text-sm text-[var(--text-body)]">
                         {edu.awardsAndScholarships.join(' • ')}
                       </p>
                     </div>
                   )}
                 </div>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -91,69 +96,69 @@ export default function Activities({ children }: { children: React.ReactNode }) 
       {/* SECTION 2: PROJECTS */}
       {children}
 
-      {/* SECTION 3: MY EXTRACURRICULARS */}
-      <section id="extracurriculars" className="py-20 bg-white border-b border-neutral-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      {/* SECTION 3: EXPERIENCE & LEADERSHIP */}
+      <section id="extracurriculars" className="py-20 scroll-mt-20 border-b border-[var(--border-subtle)]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="mb-12">
-            <h2 className="font-mono text-3xl sm:text-4xl font-bold text-neutral-900 tracking-tight mb-2">
-              My Extracurriculars
+            <h2 className="font-mono text-3xl sm:text-4xl font-bold text-[var(--text)] tracking-tight mb-3">
+              Experience &amp; Leadership
             </h2>
-            <div className="w-16 h-0.5 bg-neutral-800" />
+            <div className="w-16 h-0.5 bg-[var(--accent)]" />
           </div>
 
-          <div className="space-y-16">
+          <div className="space-y-12">
             {extracurricularsList.map((item, idx) => {
               const isEven = idx % 2 === 0;
 
               return (
-                <motion.div
+                <Reveal
                   key={idx}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center"
+                  initial={{ opacity: 0, y: 18, scale: 0.985 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={MOTION_VIEWPORT}
+                  transition={{ ...MOTION_SPRING, delay: idx * 0.06 }}
+                  className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center"
                 >
-                  {/* Image Thumbnail Placeholder */}
-                  <div className={`w-full ${isEven ? 'md:order-1' : 'md:order-2'}`}>
-                    <div className="bg-neutral-100 border border-neutral-200 rounded-xl p-8 aspect-video flex flex-col items-center justify-center text-center shadow-inner">
-                      {item.iconName === 'Users' && <Users className="w-10 h-10 text-neutral-400 mb-2" />}
-                      {item.iconName === 'GraduationCap' && <GraduationCap className="w-10 h-10 text-neutral-400 mb-2" />}
-                      {item.iconName === 'Code' && <Code className="w-10 h-10 text-neutral-400 mb-2" />}
-                      {item.iconName === 'Compass' && <Compass className="w-10 h-10 text-neutral-400 mb-2" />}
-                      <span className="font-mono text-xs uppercase text-neutral-500 font-bold tracking-wider">
+                  <div className={`md:col-span-5 w-full ${isEven ? 'md:order-1' : 'md:order-2'}`}>
+                    <div className="bg-[var(--surface)] border border-[var(--border)] rounded-lg p-8 aspect-video flex flex-col items-center justify-center text-center">
+                      <div className="w-14 h-14 rounded-md bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center mb-3">
+                        {item.iconName === 'Users' && <Users className="w-7 h-7 text-[var(--accent)]" />}
+                        {item.iconName === 'GraduationCap' && <GraduationCap className="w-7 h-7 text-[var(--accent)]" />}
+                        {item.iconName === 'Code' && <Code className="w-7 h-7 text-[var(--accent)]" />}
+                        {item.iconName === 'Compass' && <Compass className="w-7 h-7 text-[var(--accent)]" />}
+                      </div>
+                      <span className="font-mono text-xs uppercase text-[var(--text-muted)] font-semibold tracking-wider">
                         {item.organization}
                       </span>
                     </div>
                   </div>
 
-                  {/* Text Details */}
-                  <div className={`space-y-3 ${isEven ? 'md:order-2' : 'md:order-1'}`}>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-mono text-xl font-bold text-neutral-900">
+                  <div className={`md:col-span-7 space-y-3 ${isEven ? 'md:order-2' : 'md:order-1'}`}>
+                    <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                      <h3 className="font-mono text-xl font-bold text-[var(--text)]">
                         {item.title}
                       </h3>
-                      <span className="font-mono text-xs text-neutral-500">
+                      <span className="font-mono text-xs text-[var(--text-muted)] shrink-0">
                         {item.period}
                       </span>
                     </div>
 
-                    <p className="font-serif text-sm font-semibold text-neutral-700">
+                    <p className="font-sans text-sm font-medium text-[var(--accent)]">
                       {item.role !== item.title && `${item.role} | `}
                       {item.organization}
                       {item.location && ` | ${item.location}`}
                     </p>
 
                     {item.description && (
-                      <p className="font-serif text-sm text-neutral-600 leading-relaxed">
+                      <p className="font-sans text-sm text-[var(--text-muted)] leading-relaxed">
                         {item.description}
                       </p>
                     )}
 
-                    <ul className="space-y-1 font-serif text-xs text-neutral-600">
+                    <ul className="space-y-1.5 font-sans text-sm text-[var(--text-body)]">
                       {item.bullets.map((b, bIdx) => (
-                        <li key={bIdx} className="flex items-start gap-1.5">
-                          <span className="font-mono text-neutral-400">•</span>
+                        <li key={bIdx} className="flex items-start gap-2">
+                          <span className="font-mono text-[var(--accent)] mt-0.5">›</span>
                           <span>{b}</span>
                         </li>
                       ))}
@@ -164,14 +169,14 @@ export default function Activities({ children }: { children: React.ReactNode }) 
                         href={item.projectUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-mono text-xs text-neutral-900 hover:text-neutral-600 underline font-semibold transition-colors"
+                        className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--accent)] hover:text-[var(--accent-hover)] font-semibold transition-colors pt-1"
                       >
                         <span>{item.projectUrlLabel || 'View project'}</span>
                         <ExternalLink className="w-3 h-3" />
                       </a>
                     )}
                   </div>
-                </motion.div>
+                </Reveal>
               );
             })}
           </div>
